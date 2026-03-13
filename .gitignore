@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+ml_env/
+.env
+.DS_Store
+__MACOSX/
+certs/*.key
+certs/*.crt

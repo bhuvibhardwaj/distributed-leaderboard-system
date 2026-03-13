@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body data-page="user">
+    <main class="page">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">User Dashboard</p>
+          <h1>Leaderboard and Player Actions</h1>
+          <p class="subtitle">View the global leaderboard, sign in, submit scores, and search for players.</p>
+        </div>
+        <div class="header-actions">
+          <a href="/" class="button button-secondary button-link">Back</a>
+          <button id="refresh-button" type="button" class="button">Refresh</button>
+        </div>
+      </header>
+
+      <div id="user-global-alert" class="alert alert-info">Loading leaderboard...</div>
+
+      <div class="two-column-layout">
+        <section class="left-column">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Leaderboard</p>
+                <h2>Global Leaderboard</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <section id="user-tools-section" class="stack-section hidden">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="section-label">User Actions</p>
+                  <h2>Submit Score</h2>
+                </div>
+              </div>
+              <form id="score-form" class="stack-form">
+                <label class="field">
+                  <span>Score</span>
+                  <input id="score-input" name="score" type="number" class="input" placeholder="Enter your score" required>
+                </label>
+                <button type="submit" class="button">Submit</button>
+              </form>
+              <p id="score-status" class="status"></p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="section-label">Player Tools</p>
+                  <h2>Find Rank</h2>
+                </div>
+              </div>
+              <form id="rank-form" class="inline-form">
+                <input name="username" class="input" placeholder="Enter username">
+                <button type="submit" class="button">Get Rank</button>
+              </form>
+              <p id="rank-status" class="status"></p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="section-label">Player Tools</p>
+                  <h2>Search Player</h2>
+                </div>
+              </div>
+              <form id="search-form" class="inline-form">
+                <input name="query" class="input" placeholder="Search username">
+                <button type="submit" class="button">Search</button>
+              </form>
+              <div id="search-results" class="stack-list"></div>
+            </article>
+          </section>
+        </section>
+
+        <aside class="right-column">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Authentication</p>
+                <h2 id="auth-title">Register / Login</h2>
+              </div>
+            </div>
+
+            <div id="auth-form-container">
+              <form id="auth-form" class="stack-form">
+                <label class="field">
+                  <span>Username</span>
+                  <input id="auth-username" name="username" class="input" placeholder="Username" required>
+                </label>
+                <label class="field">
+                  <span>Password</span>
+                  <input id="auth-password" name="password" type="password" class="input" placeholder="Password" required>
+                </label>
+                <div class="button-row">
+                  <button id="register-button" type="submit" class="button button-secondary">Register</button>
+                  <button id="login-button" type="button" class="button">Login</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="auth-success-container" class="hidden">
+              <div class="alert alert-success">
+                Logged in as <strong id="current-user-name">User</strong>
+              </div>
+              <button id="logout-button" type="button" class="button button-secondary">Log Out</button>
+            </div>
+
+            <p id="auth-status" class="status"></p>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

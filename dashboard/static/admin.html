@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body data-page="admin">
+    <main class="page">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Admin Dashboard</p>
+          <h1>System Metrics and Moderation</h1>
+          <p class="subtitle">Sign in as an administrator to inspect node health, cluster metrics, abnormal scores, and user accounts.</p>
+        </div>
+        <div class="header-actions">
+          <a href="/" class="button button-secondary button-link">Back</a>
+        </div>
+      </header>
+
+      <div id="admin-global-alert" class="alert alert-info">Admin login required.</div>
+
+      <div class="two-column-layout">
+        <section class="left-column">
+          <section id="admin-data-section" class="stack-section hidden">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="section-label">Users</p>
+                  <h2>Users List</h2>
+                </div>
+                <button id="load-users" type="button" class="button button-secondary">View Users</button>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Username</th>
+                      <th>Score</th>
+                      <th>Rank</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-table-body"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="section-label">Abnormal Scores</p>
+                  <h2>Detected Users</h2>
+                </div>
+                <button id="load-abnormal" type="button" class="button button-secondary">Detect Abnormal Scores</button>
+              </div>
+              <div class="inline-form">
+                <input id="abnormal-threshold" type="number" class="input" value="100000" placeholder="Threshold">
+              </div>
+              <div id="abnormal-list" class="stack-list section-gap"></div>
+            </article>
+          </section>
+        </section>
+
+        <aside class="right-column">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Authentication</p>
+                <h2 id="admin-auth-title">Admin Login</h2>
+              </div>
+            </div>
+
+            <div id="admin-auth-form-container">
+              <form id="admin-auth-form" class="stack-form">
+                <label class="field">
+                  <span>Username</span>
+                  <input id="admin-username" name="username" class="input" placeholder="Admin username" required>
+                </label>
+                <label class="field">
+                  <span>Password</span>
+                  <input id="admin-password" name="password" type="password" class="input" placeholder="Admin password" required>
+                </label>
+                <button id="admin-login-button" type="submit" class="button">Login</button>
+              </form>
+            </div>
+
+            <div id="admin-auth-success-container" class="hidden">
+              <div class="alert alert-success">
+                Logged in as <strong id="admin-user-name">Admin</strong>
+              </div>
+              <button id="admin-logout-button" type="button" class="button button-secondary">Log Out</button>
+            </div>
+
+            <p id="admin-status" class="status"></p>
+          </article>
+
+          <section id="admin-tools-section" class="stack-section hidden">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="section-label">System Metrics</p>
+                  <h2>Cluster Metrics</h2>
+                </div>
+                <button id="load-admin-data" type="button" class="button">Refresh Metrics</button>
+              </div>
+              <div id="balancer-metrics" class="metric-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="section-label">Node Health</p>
+                  <h2>Node Status</h2>
+                </div>
+              </div>
+              <div id="node-grid" class="stack-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="section-label">Reset Score</p>
+                  <h2>Moderation Tool</h2>
+                </div>
+              </div>
+              <form id="reset-score-form" class="inline-form">
+                <input name="username" class="input" placeholder="Username">
+                <button type="submit" class="button button-secondary">Reset Score</button>
+              </form>
+            </article>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
