@@ -52,7 +52,7 @@ class LeaderboardNode:
         listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         listener.bind((self.host, self.port))
-        listener.listen()
+        listener.listen(128)
         LOGGER.info("node=%s listening on %s:%s", self.node_id, self.host, self.port)
 
         while True:
@@ -76,6 +76,9 @@ class LeaderboardNode:
                         command_name = raw.split(" ", 1)[0].upper()
                         try:
                             response = self._dispatch(raw)
+                        except ValueError as exc:
+                            failed = True
+                            response = json_response("error", str(exc))
                         except Exception as exc:
                             failed = True
                             LOGGER.exception("request failed on node=%s from %s:%s", self.node_id, address[0], address[1])
@@ -131,6 +134,8 @@ class LeaderboardNode:
             return self._admin_users(parts)
         if command == "ADMIN_RESET_SCORE":
             return self._admin_reset_score(parts)
+        if command == "ADMIN_DELETE_USER":
+            return self._admin_delete_user(parts)
         if command == "ADMIN_ABNORMAL":
             return self._admin_abnormal(parts)
         if command == "ADMIN_HEALTH":
@@ -240,6 +245,20 @@ class LeaderboardNode:
         if not updated:
             return json_response("error", "user not found")
         return json_response("ok", "score reset")
+
+    def _admin_delete_user(self, parts: List[str]) -> str:
+        session = self._require_admin(parts, "usage: ADMIN_DELETE_USER <token> <username>")
+        if not session:
+            return json_response("error", "admin authentication required")
+        if len(parts) != 3:
+            return json_response("error", "usage: ADMIN_DELETE_USER <token> <username>")
+        username = parts[2]
+        if username == session["username"]:
+            return json_response("error", "cannot delete the currently logged in admin")
+        deleted = self.repository.delete_user(username)
+        if not deleted:
+            return json_response("error", "user not found")
+        return json_response("ok", "user deleted")
 
     def _admin_abnormal(self, parts: List[str]) -> str:
         session = self._require_admin(parts, "usage: ADMIN_ABNORMAL <token> [threshold]")

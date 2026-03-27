@@ -3,9 +3,11 @@ __pycache__/
 *.pyo
 *.pyd
 venv/
+.venv/
 ml_env/
 .env
 .DS_Store
 __MACOSX/
 certs/*.key
 certs/*.crt
+metrics/*.json

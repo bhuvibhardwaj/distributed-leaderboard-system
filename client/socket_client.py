@@ -21,7 +21,10 @@ class SocketProtocolClient:
                 try:
                     writer.write(command.strip() + "\n")
                     writer.flush()
-                    return json.loads(reader.readline())
+                    raw = reader.readline()
+                    if not raw:
+                        raise ConnectionError("server closed the connection before sending a response")
+                    return json.loads(raw)
                 finally:
                     writer.close()
                     reader.close()
@@ -50,7 +53,10 @@ class InteractiveSocketClient:
             raise RuntimeError("client not connected")
         self.writer.write(command.strip() + "\n")
         self.writer.flush()
-        return json.loads(self.reader.readline())
+        raw = self.reader.readline()
+        if not raw:
+            raise ConnectionError("server closed the connection before sending a response")
+        return json.loads(raw)
 
     def close(self) -> None:
         for handle in (self.writer, self.reader):

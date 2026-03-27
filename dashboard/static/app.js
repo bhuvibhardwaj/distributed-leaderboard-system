@@ -539,6 +539,31 @@ async function handleResetScore(event) {
   }
 }
 
+async function handleDeleteUser(event) {
+  event.preventDefault();
+
+  if (!state.isAdmin || !state.sessionToken) {
+    setStatus("admin-status", "Admin login required", "error");
+    return;
+  }
+
+  const form = new FormData(event.currentTarget);
+  const username = form.get("username");
+
+  try {
+    const response = await fetchJson("/api/admin/delete-user", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: state.sessionToken, username }),
+    });
+    setStatus("admin-status", (response && response.message) || "User deleted", "ok");
+    event.currentTarget.reset();
+    await loadAdminUsers();
+  } catch (error) {
+    setStatus("admin-status", error.message || "Unable to delete user", "error");
+  }
+}
+
 function bindLandingPage() {
   maybeReplacePath("/");
 }
@@ -576,6 +601,7 @@ function bindAdminPage() {
   const loadAbnormalButton = getById("load-abnormal");
   const loadMetricsButton = getById("load-admin-data");
   const resetForm = getById("reset-score-form");
+  const deleteUserForm = getById("delete-user-form");
 
   if (authForm) authForm.addEventListener("submit", handleAdminLogin);
   if (logoutButton) logoutButton.addEventListener("click", handleAdminLogout);
@@ -583,6 +609,7 @@ function bindAdminPage() {
   if (loadAbnormalButton) loadAbnormalButton.addEventListener("click", loadAbnormalScores);
   if (loadMetricsButton) loadMetricsButton.addEventListener("click", loadAdminMetrics);
   if (resetForm) resetForm.addEventListener("submit", handleResetScore);
+  if (deleteUserForm) deleteUserForm.addEventListener("submit", handleDeleteUser);
 
   loadOverviewForAdminPage();
 }

@@ -1,0 +1,16 @@
+REGISTER demo_user demo123
+LOGIN demo_user demo123
+GET_LEADERBOARD 10
+GET_RANK demo_user
+SEARCH_PLAYER demo 10
+
+# After login, copy the user token and run:
+# SUBMIT_SCORE "<token>" 120
+# SUBMIT_SCORE "<token>" 250
+
+# Admin:
+# LOGIN admin admin123
+# ADMIN_METRICS "<admin_token>"
+# ADMIN_USERS "<admin_token>"
+# ADMIN_ABNORMAL "<admin_token>" 100000
+# ADMIN_RESET_SCORE "<admin_token>" demo_user

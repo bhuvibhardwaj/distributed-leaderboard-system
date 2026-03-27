@@ -105,6 +105,9 @@ class DashboardService:
     def admin_reset_score(self, token: str, username: str) -> Dict[str, object]:
         return self.cluster_client.request(f"ADMIN_RESET_SCORE {self._q(token)} {self._q(username)}")
 
+    def admin_delete_user(self, token: str, username: str) -> Dict[str, object]:
+        return self.cluster_client.request(f"ADMIN_DELETE_USER {self._q(token)} {self._q(username)}")
+
     @staticmethod
     def _fetch_json(url: str) -> Dict[str, object]:
         with urllib.request.urlopen(url, timeout=3) as response:
@@ -179,6 +182,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return self._send_safe(lambda: self.service.submit_score(str(payload.get("token", "")), int(payload.get("score", 0))))
         if self.path == "/api/admin/reset-score":
             return self._send_safe(lambda: self.service.admin_reset_score(str(payload.get("token", "")), str(payload.get("username", ""))))
+        if self.path == "/api/admin/delete-user":
+            return self._send_safe(lambda: self.service.admin_delete_user(str(payload.get("token", "")), str(payload.get("username", ""))))
         self.send_error(404)
 
     def log_message(self, format: str, *args) -> None:

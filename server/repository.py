@@ -178,6 +178,14 @@ class LeaderboardRepository:
             conn.commit()
         return updated
 
+    def delete_user(self, username: str) -> bool:
+        with psycopg.connect(self.dsn) as conn:
+            with conn.cursor() as cur:
+                cur.execute("DELETE FROM users WHERE username = %s", (username,))
+                deleted = cur.rowcount > 0
+            conn.commit()
+        return deleted
+
     def abnormal_scores(self, threshold: int) -> List[Dict[str, object]]:
         with psycopg.connect(self.dsn) as conn:
             with conn.cursor() as cur:
