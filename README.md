@@ -234,7 +234,7 @@ Why shared PostgreSQL instead of score replication:
 - Login as admin and inspect metrics
 - Run benchmark and discuss latency/throughput from dashboard and JSON report
 
-## Mermaid Diagram
+## Flow Diagram
 
 ```mermaid
 flowchart LR
